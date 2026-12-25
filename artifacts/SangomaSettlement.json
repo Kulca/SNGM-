@@ -1,0 +1,243 @@
+{
+  "contractName": "SangomaSettlement",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "batchId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "DuplicateBatch",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "EmptyBatch",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrantCall",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "batchId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "count",
+          "type": "uint256"
+        }
+      ],
+      "name": "BatchSettled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "batchId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "marketId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "buyer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "priceMicro",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "sizeMicro",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "feeMicro",
+          "type": "uint256"
+        }
+      ],
+      "name": "TradeSettled",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "batchCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "batchSettled",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "batchId",
+          "type": "bytes32"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "marketId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "buyer",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "seller",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "priceMicro",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "sizeMicro",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "feeMicro",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct SangomaSettlement.TradeRecord[]",
+          "name": "trades",
+          "type": "tuple[]"
+        }
+      ],
+      "name": "settleBatch",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x608060405260016003553480156013575f5ffd5b505f80546001600160a01b0319163390811782556040519091907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0908290a36104b08061005f5f395ff3fe608060405234801561000f575f5ffd5b5060043610610055575f3560e01c806306f130561461005957806333a6af59146100755780636a245e7e146100a75780638da5cb5b146100bc578063f2fde38b146100e6575b5f5ffd5b61006260015481565b6040519081526020015b60405180910390f35b610097610083366004610383565b60026020525f908152604090205460ff1681565b604051901515815260200161006c565b6100ba6100b536600461039a565b6100f9565b005b5f546100ce906001600160a01b031681565b6040516001600160a01b03909116815260200161006c565b6100ba6100f4366004610414565b6102d9565b5f546001600160a01b03163314610123576040516330cd747160e01b815260040160405180910390fd5b600354600114610146576040516306fda65d60e31b815260040160405180910390fd5b600260038190555f848152602091909152604090205460ff1615610184576040516366dc34a760e01b81526004810184905260240160405180910390fd5b805f8190036101a65760405163c2e5347d60e01b815260040160405180910390fd5b5f848152600260205260408120805460ff191660019081179091558054909182916101d2908390610441565b909155505f90505b8181101561029357368484838181106101f5576101f5610466565b60c002919091019150508035867f35d776d80ba9f40293fad4e06f9a8201d3146e2961e296b664eda112c99d5f1c846102346040860160208701610414565b6102446060870160408801610414565b604080519384526001600160a01b039283166020850152911690820152606080860135908201526080808601359082015260a0808601359082015260c00160405180910390a3506001016101da565b50837f05eeb6582a6ebb84a23d676e06d8a05c09d5a6f8e1be1b93a3d8ca75a8a78347826040516102c691815260200190565b60405180910390a2505060016003555050565b5f546001600160a01b03163314610303576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b03811661032a5760405163d92e233d60e01b815260040160405180910390fd5b5f80546040516001600160a01b03808516939216917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e091a35f80546001600160a01b0319166001600160a01b0392909216919091179055565b5f60208284031215610393575f5ffd5b5035919050565b5f5f5f604084860312156103ac575f5ffd5b83359250602084013567ffffffffffffffff8111156103c9575f5ffd5b8401601f810186136103d9575f5ffd5b803567ffffffffffffffff8111156103ef575f5ffd5b86602060c083028401011115610403575f5ffd5b939660209190910195509293505050565b5f60208284031215610424575f5ffd5b81356001600160a01b038116811461043a575f5ffd5b9392505050565b8082018082111561046057634e487b7160e01b5f52601160045260245ffd5b92915050565b634e487b7160e01b5f52603260045260245ffdfea26469706673582212204e6197d6014f47e26a00cfac6f605cb695ec98a7c1c1f95ce113376a0be40cbb64736f6c634300081c0033"
+}
